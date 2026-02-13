@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b7eae3b.mp3" type="audio/mp3">
+</audio>
+
+<!-- 3D Hearts -->
+<div class="heart3d-container"></div>
+
+<div class="card">
+<h1>Will you be my Valentine? 💕</h1>
+<p>Careful… the correct answer is glowing 😌</p>
+
+<img class="minion"
+src="https://i.imgur.com/9bK0ZQK.png">
+
+<div class="buttons">
+<button id="yesBtn">YES ❤️</button>
+<button id="noBtn">NO 🙄</button>
+</div>
+</div>
+
+<script>
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+let scale = 1;
+
+// NO button runs away + YES grows
+noBtn.addEventListener("mouseover", () => {
+
+scale += 0.25;
+yesBtn.style.transform = `scale(${scale})`;
+
+const x = Math.random() * (window.innerWidth - 100);
+const y = Math.random() * (window.innerHeight - 100);
+
+noBtn.style.position = "absolute";
+noBtn.style.left = x + "px";
+noBtn.style.top = y + "px";
+});
+
+// Go to love page
+yesBtn.addEventListener("click", () => {
+document.body.classList.add("fade");
+setTimeout(() => {
+window.location.href = "yes.html";
+}, 900);
+});
+
+
+// 3D Floating Hearts Generator
+const container = document.querySelector(".heart3d-container");
+
+setInterval(() => {
+
+const heart = document.createElement("div");
+heart.className = "heart3d";
+
+heart.style.left = Math.random()*100 + "vw";
+heart.style.animationDuration = (Math.random()*4+4)+"s";
+heart.style.transform = `scale(${Math.random()*1.2}) rotate(${Math.random()*360}deg)`;
+
+container.appendChild(heart);
+
+setTimeout(()=>heart.remove(),8000);
+
+},300);
+
+</script>
+
+</body>
+</html>

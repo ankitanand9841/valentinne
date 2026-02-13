@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Said Yes 💖</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="yesPage">
+
+<!-- Music continues -->
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b7eae3b.mp3" type="audio/mp3">
+</audio>
+
+<canvas id="confetti"></canvas>
+
+<div class="loveBox">
+
+<h1>Congratulations ❤️</h1>
+
+<p id="typewriter" class="loveText"></p>
+
+<div class="dateBox">
+<h2>Our Date 🌹</h2>
+<p>📍 Location: Noida MOst probably</p>
+<p>⏰ Time: 27/02/26</p>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+
+// Confetti celebration
+setInterval(()=>{
+confetti({
+particleCount:80,
+spread:70,
+origin:{y:0.6}
+});
+},2500);
+
+
+// TYPEWRITER LOVE LETTER
+const message = `So… you actually said yes ❤️
+
+That means something special just began.
+Not just a date… not just a plan…
+but a moment that will exist only for us.
+
+Some people meet and forget.
+Some people meet and remember.
+But very rarely…
+two people meet and something quietly beautiful begins to grow.
+
+You are… effortlessly warm.
+The kind of person whose presence feels soft, safe, and real.
+And honestly… getting to spend time with you feels like something lucky happened to me.
+
+I don’t promise perfection.
+But I promise attention.
+I promise laughter.
+I promise comfort.
+And I promise that when you're with me…
+you will always feel chosen.
+
+This Valentine’s…
+I don’t just want to take you out.
+
+I want to make you smile unexpectedly.
+I want to look at you and forget what I was saying.
+I want conversations that feel endless.
+Moments that feel slower.
+And memories that stay longer than they should.
+
+And maybe…
+just maybe…
+this will be the beginning of something we’ll both be glad happened.
+
+I can't wait to see you ❤️`;
+
+let i=0;
+const speed=35;
+const target=document.getElementById("typewriter");
+
+function typeWriter(){
+if(i<message.length){
+target.innerHTML+=message.charAt(i);
+i++;
+setTimeout(typeWriter,speed);
+}
+}
+typeWriter();
+
+</script>
+
+</body>
+</html>
